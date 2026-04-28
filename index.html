@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShaneBrain Ecosystem // BUILT WITH</title>
+    <meta name="description" content="The full stack powering the ShaneBrain AI ecosystem — every platform, tool, and service that made it possible. Built by Shane Brazelton + Claude (Anthropic).">
+    <meta property="og:title" content="ShaneBrain Ecosystem // BUILT WITH">
+    <meta property="og:description" content="Every platform, tool, and service behind the ShaneBrain AI command center.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="scanlines"></div>
+<canvas id="matrix-canvas"></canvas>
+
+<!-- Claude Code brand mark -->
+<a href="https://claude.ai/referral/4fAMYN9Ing" target="_blank" class="claude-brand" title="Built with Claude Code">
+    <svg class="claude-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+            <line x1="50" y1="50" x2="50" y2="8"/>
+            <line x1="50" y1="50" x2="50" y2="92"/>
+            <line x1="50" y1="50" x2="8"  y2="50"/>
+            <line x1="50" y1="50" x2="92" y2="50"/>
+            <line x1="50" y1="50" x2="21" y2="21"/>
+            <line x1="50" y1="50" x2="79" y2="79"/>
+            <line x1="50" y1="50" x2="79" y2="21"/>
+            <line x1="50" y1="50" x2="21" y2="79"/>
+        </g>
+    </svg>
+    <span class="claude-label">CLAUDE CODE</span>
+</a>
+
+<!-- Top Bar -->
+<header class="top-bar">
+    <div class="top-logo">// SHANEBRAIN</div>
+    <div class="top-tagline">AI COMMAND CENTER — HAZEL GREEN, AL</div>
+    <nav class="top-links">
+        <a href="https://github.com/thebardchat" target="_blank">GITHUB</a>
+        <a href="https://theangel.com" target="_blank">ANGEL CLOUD</a>
+        <a href="https://thebardchat.github.io" target="_blank">HUB</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h1 class="hero-title">// BUILT WITH</h1>
+    <p class="hero-sub">
+        Every platform, tool, and service that powers the ShaneBrain AI ecosystem.
+        One man's Pi 5, a lot of late nights, and every tool listed below.
+    </p>
+    <div class="built-by">BUILT BY SHANE BRAZELTON + CLAUDE (ANTHROPIC)</div>
+</section>
+
+<!-- ── AI CORE ─────────────────────────────────────────────────── -->
+<div class="section-label">// AI CORE</div>
+<div class="platform-grid">
+
+    <a href="https://claude.ai/referral/4fAMYN9Ing" target="_blank" class="platform-card" style="--card-color:#d97706">
+        <div class="card-header">
+            <span class="card-icon">🤖</span>
+            <span class="card-name">CLAUDE — ANTHROPIC</span>
+        </div>
+        <div class="card-role">
+            The AI pair programmer behind every file in this ecosystem.
+            Wrote the bots, the dashboard, the gateway, the RAG pipeline — everything.
+            This entire system is a collaboration between one human and one AI.
+        </div>
+        <div class="card-tags">
+            <span class="tag">CLAUDE CODE</span>
+            <span class="tag">CLAUDE API</span>
+            <span class="tag">AI PAIR PROGRAMMER</span>
+        </div>
+    </a>
+
+    <a href="https://gemini.google.com" target="_blank" class="platform-card" style="--card-color:#4285f4">
+        <div class="card-header">
+            <span class="card-icon">♊</span>
+            <span class="card-name">GEMINI — GOOGLE</span>
+        </div>
+        <div class="card-role">
+            Powers the Buddy Claude dialogue engine — a 12-hour Claude↔Gemini
+            conversation loop running on the Pi 24/7. Gemini holds one side of
+            an ongoing AI-to-AI exchange logged to Weaviate.
+        </div>
+        <div class="card-tags">
+            <span class="tag">GEMINI API</span>
+            <span class="tag">AI DIALOGUE</span>
+            <span class="tag">GEMINI FLASH</span>
+        </div>
+    </a>
+
+    <a href="https://ollama.com" target="_blank" class="platform-card" style="--card-color:#39ff14">
+        <div class="card-header">
+            <span class="card-icon">🦙</span>
+            <span class="card-name">OLLAMA</span>
+        </div>
+        <div class="card-role">
+            Local LLM inference across a 4-node cluster. Runs llama3.2:1b for the 17-bot
+            MEGA Crew, llama3.2:3b for chat, and a custom shanebrain-3b model.
+            Every bot thinks locally, no cloud required.
+        </div>
+        <div class="card-tags">
+            <span class="tag">LOCAL LLM</span>
+            <span class="tag">LLAMA 3.2</span>
+            <span class="tag">4-NODE CLUSTER</span>
+        </div>
+    </a>
+
+    <a href="https://weaviate.io" target="_blank" class="platform-card" style="--card-color:#3cba7e">
+        <div class="card-header">
+            <span class="card-icon">🔍</span>
+            <span class="card-name">WEAVIATE</span>
+        </div>
+        <div class="card-role">
+            Vector database powering all RAG and memory. 17 collections storing
+            knowledge objects, conversations, bot dialogues, security logs, and
+            personal docs. Runs in Docker on the Pi with nomic-embed-text (768-dim).
+        </div>
+        <div class="card-tags">
+            <span class="tag">VECTOR DB</span>
+            <span class="tag">RAG</span>
+            <span class="tag">DOCKER</span>
+            <span class="tag">17 COLLECTIONS</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── VERSION CONTROL & HOSTING ─────────────────────────────── -->
+<div class="section-label">// VERSION CONTROL &amp; HOSTING</div>
+<div class="platform-grid">
+
+    <a href="https://github.com/thebardchat" target="_blank" class="platform-card" style="--card-color:#e0e0e0">
+        <div class="card-header">
+            <span class="card-icon">🐙</span>
+            <span class="card-name">GITHUB</span>
+        </div>
+        <div class="card-role">
+            Home for every active repo in the ecosystem — shanebrain-core,
+            angel-cloud, shanebrain_mcp, pulsar-sentinel, and more.
+            GitHub Actions watches for secrets, Dependabot keeps deps fresh.
+        </div>
+        <div class="card-tags">
+            <span class="tag">REPOS</span>
+            <span class="tag">ACTIONS CI</span>
+            <span class="tag">SECRET SCANNING</span>
+        </div>
+    </a>
+
+    <a href="https://pages.github.com" target="_blank" class="platform-card" style="--card-color:#2ea44f">
+        <div class="card-header">
+            <span class="card-icon">📄</span>
+            <span class="card-name">GITHUB PAGES</span>
+        </div>
+        <div class="card-role">
+            Static hosting for the ecosystem hub and panel repos. Any public repo
+            can become a live dashboard panel — push HTML, get a URL, plug it in.
+            Free, versioned, and tied to the same workflow.
+        </div>
+        <div class="card-tags">
+            <span class="tag">STATIC HOSTING</span>
+            <span class="tag">FREE TIER</span>
+            <span class="tag">PANEL SLOTS</span>
+        </div>
+    </a>
+
+    <a href="https://cloudflare.com" target="_blank" class="platform-card" style="--card-color:#f38020">
+        <div class="card-header">
+            <span class="card-icon">🌐</span>
+            <span class="card-name">CLOUDFLARE</span>
+        </div>
+        <div class="card-role">
+            DNS, DDoS protection, and Cloudflared tunnel for exposing the Angel Cloud
+            gateway without opening ports. Cloudflare Pages ready for edge deployments.
+            Workers queued for API edge functions.
+        </div>
+        <div class="card-tags">
+            <span class="tag">DNS</span>
+            <span class="tag">TUNNEL</span>
+            <span class="tag">DDOS PROTECTION</span>
+            <span class="tag">WORKERS</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── INFRASTRUCTURE ─────────────────────────────────────────── -->
+<div class="section-label">// INFRASTRUCTURE</div>
+<div class="platform-grid">
+
+    <a href="https://raspberrypi.com" target="_blank" class="platform-card" style="--card-color:#c51a4a">
+        <div class="card-header">
+            <span class="card-icon">🍓</span>
+            <span class="card-name">RASPBERRY PI 5</span>
+        </div>
+        <div class="card-role">
+            The entire ecosystem runs on a single Pi 5 (16GB RAM) with RAID 1 NVMe storage.
+            Hosts Weaviate, the MCP server, Angel Cloud, the Mega Dashboard, 17 bots,
+            and the Ollama cluster proxy — all simultaneously.
+        </div>
+        <div class="card-tags">
+            <span class="tag">16GB RAM</span>
+            <span class="tag">RAID 1 NVMe</span>
+            <span class="tag">MAIN NODE</span>
+        </div>
+    </a>
+
+    <a href="https://docker.com" target="_blank" class="platform-card" style="--card-color:#0db7ed">
+        <div class="card-header">
+            <span class="card-icon">🐳</span>
+            <span class="card-name">DOCKER</span>
+        </div>
+        <div class="card-role">
+            Weaviate, the MCP server, n8n, Postgres, and Redis all run in Docker containers.
+            Data root on RAID to keep the SD card free. Managed via Compose with
+            named volumes for persistent storage.
+        </div>
+        <div class="card-tags">
+            <span class="tag">COMPOSE</span>
+            <span class="tag">NAMED VOLUMES</span>
+            <span class="tag">RAID DATA ROOT</span>
+        </div>
+    </a>
+
+    <a href="https://tailscale.com" target="_blank" class="platform-card" style="--card-color:#246bfd">
+        <div class="card-header">
+            <span class="card-icon">🔒</span>
+            <span class="card-name">TAILSCALE</span>
+        </div>
+        <div class="card-role">
+            Private mesh VPN linking all 7 nodes across the country — Pi, Pulsar,
+            Bullfrog, Jaxton, and more. Tailscale Funnel exposes Angel Cloud publicly
+            at a stable HTTPS URL with zero port-forwarding.
+        </div>
+        <div class="card-tags">
+            <span class="tag">MESH VPN</span>
+            <span class="tag">FUNNEL</span>
+            <span class="tag">7 NODES</span>
+        </div>
+    </a>
+
+    <a href="https://systemd.io" target="_blank" class="platform-card" style="--card-color:#888">
+        <div class="card-header">
+            <span class="card-icon">⚙️</span>
+            <span class="card-name">SYSTEMD</span>
+        </div>
+        <div class="card-role">
+            Every long-running service — the dashboard, Angel Cloud gateway, Discord bots,
+            the pico temp listener, and GitHub poller — is a systemd unit. Auto-restarts
+            on failure, boots with the Pi, logs to journald.
+        </div>
+        <div class="card-tags">
+            <span class="tag">SERVICE UNITS</span>
+            <span class="tag">AUTO-RESTART</span>
+            <span class="tag">JOURNALD</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── AUTOMATION & APIs ──────────────────────────────────────── -->
+<div class="section-label">// AUTOMATION &amp; APIs</div>
+<div class="platform-grid">
+
+    <a href="https://n8n.io" target="_blank" class="platform-card" style="--card-color:#ea4b35">
+        <div class="card-header">
+            <span class="card-icon">🔄</span>
+            <span class="card-name">N8N</span>
+        </div>
+        <div class="card-role">
+            Workflow automation hub running on the neworleans node. Handles webhook
+            triggers, data pipelines, and cross-service orchestration. Paired with
+            Postgres + Redis for persistence and queuing.
+        </div>
+        <div class="card-tags">
+            <span class="tag">WORKFLOWS</span>
+            <span class="tag">WEBHOOKS</span>
+            <span class="tag">NEWORLEANS NODE</span>
+        </div>
+    </a>
+
+    <a href="https://fastapi.tiangolo.com" target="_blank" class="platform-card" style="--card-color:#009688">
+        <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-name">FASTAPI</span>
+        </div>
+        <div class="card-role">
+            Powers the Angel Cloud gateway, the MCP server (42 tools), the Buddy Claude
+            dialogue engine, and several bot APIs. Async throughout, Pydantic v2 models,
+            Jinja2 templates for the portal UI.
+        </div>
+        <div class="card-tags">
+            <span class="tag">GATEWAY</span>
+            <span class="tag">MCP SERVER</span>
+            <span class="tag">42 TOOLS</span>
+            <span class="tag">ASYNC</span>
+        </div>
+    </a>
+
+    <a href="https://python.org" target="_blank" class="platform-card" style="--card-color:#ffd700">
+        <div class="card-header">
+            <span class="card-icon">🐍</span>
+            <span class="card-name">PYTHON 3.13</span>
+        </div>
+        <div class="card-role">
+            The language of the entire stack — bots, scripts, pipelines, servers, and
+            tools. Standard library powers the dashboard server with zero pip installs.
+            discord.py, weaviate-client v4, bcrypt, httpx, and aiohttp fill the rest.
+        </div>
+        <div class="card-tags">
+            <span class="tag">3.13</span>
+            <span class="tag">STDLIB SERVER</span>
+            <span class="tag">DISCORD.PY</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── COMMUNITY & CONTENT ───────────────────────────────────── -->
+<div class="section-label">// COMMUNITY &amp; CONTENT</div>
+<div class="platform-grid">
+
+    <a href="https://discord.com" target="_blank" class="platform-card" style="--card-color:#5865f2">
+        <div class="card-header">
+            <span class="card-icon">💬</span>
+            <span class="card-name">DISCORD</span>
+        </div>
+        <div class="card-role">
+            Three active bots — the main ShaneBrain bot, Arcade bot, and Social bot —
+            running 24/7 on the Pi via systemd. The morning briefing and weekly reports
+            land in Discord DMs every day at 5 AM.
+        </div>
+        <div class="card-tags">
+            <span class="tag">3 BOTS</span>
+            <span class="tag">DAILY BRIEFING</span>
+            <span class="tag">DISCORD.PY</span>
+        </div>
+    </a>
+
+    <a href="https://twitch.tv" target="_blank" class="platform-card" style="--card-color:#9146ff">
+        <div class="card-header">
+            <span class="card-icon">🎮</span>
+            <span class="card-name">TWITCH</span>
+        </div>
+        <div class="card-role">
+            Live streaming platform for the build sessions, bot showcases,
+            and ecosystem walkthroughs. Where the community watches the Pi
+            do things it probably shouldn't be able to do.
+        </div>
+        <div class="card-tags">
+            <span class="tag">LIVE STREAMS</span>
+            <span class="tag">BUILD SESSIONS</span>
+            <span class="tag">COMMUNITY</span>
+        </div>
+    </a>
+
+    <a href="https://youtube.com" target="_blank" class="platform-card" style="--card-color:#ff0000">
+        <div class="card-header">
+            <span class="card-icon">▶️</span>
+            <span class="card-name">YOUTUBE</span>
+        </div>
+        <div class="card-role">
+            Archive of builds, tutorials, and deep-dives into the ShaneBrain ecosystem.
+            Every session that turns into something worth watching ends up here
+            for the people who missed the live stream.
+        </div>
+        <div class="card-tags">
+            <span class="tag">TUTORIALS</span>
+            <span class="tag">BUILD ARCHIVE</span>
+            <span class="tag">ECOSYSTEM DEMOS</span>
+        </div>
+    </a>
+
+    <a href="https://facebook.com" target="_blank" class="platform-card" style="--card-color:#1877f2">
+        <div class="card-header">
+            <span class="card-icon">📘</span>
+            <span class="card-name">FACEBOOK</span>
+        </div>
+        <div class="card-role">
+            The Social bot auto-posts ecosystem updates, promo images, and Angel Cloud
+            content to Facebook Pages on a schedule. 55 promo images rotate automatically.
+            Community hub for the non-technical audience.
+        </div>
+        <div class="card-tags">
+            <span class="tag">AUTO-POSTING</span>
+            <span class="tag">PROMO IMAGES</span>
+            <span class="tag">SOCIAL BOT</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── FRONTEND & VISUALISATION ──────────────────────────────── -->
+<div class="section-label">// FRONTEND &amp; VISUALISATION</div>
+<div class="platform-grid">
+
+    <a href="https://threejs.org" target="_blank" class="platform-card" style="--card-color:#ffffff">
+        <div class="card-header">
+            <span class="card-icon">🌐</span>
+            <span class="card-name">THREE.JS</span>
+        </div>
+        <div class="card-role">
+            Powers the 3D ecosystem mind-map and animated background in the Mega Dashboard.
+            Force-directed node graphs, particle systems, and the rotating ShaneBrain
+            universe all run on Three.js r128.
+        </div>
+        <div class="card-tags">
+            <span class="tag">3D SCENE</span>
+            <span class="tag">FORCE GRAPH</span>
+            <span class="tag">PARTICLES</span>
+        </div>
+    </a>
+
+    <a href="https://d3js.org" target="_blank" class="platform-card" style="--card-color:#f7853e">
+        <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-name">D3.JS</span>
+        </div>
+        <div class="card-role">
+            Data-driven charts and force simulations in the dashboard.
+            The knowledge graph, network topology view, and ecosystem
+            mindmap all use D3 for layout and physics.
+        </div>
+        <div class="card-tags">
+            <span class="tag">DATA VIZ</span>
+            <span class="tag">FORCE LAYOUT</span>
+            <span class="tag">CHARTS</span>
+        </div>
+    </a>
+
+    <a href="https://vuejs.org" target="_blank" class="platform-card" style="--card-color:#42b883">
+        <div class="card-header">
+            <span class="card-icon">💚</span>
+            <span class="card-name">VUE 3</span>
+        </div>
+        <div class="card-role">
+            Reactive UI layer for dynamic dashboard components. Crew cards, bot status
+            boards, and community panels all use Vue 3's composition API for
+            live-updating data without full page reloads.
+        </div>
+        <div class="card-tags">
+            <span class="tag">VUE 3</span>
+            <span class="tag">COMPOSITION API</span>
+            <span class="tag">REACTIVE UI</span>
+        </div>
+    </a>
+
+    <a href="https://fonts.google.com" target="_blank" class="platform-card" style="--card-color:#4285f4">
+        <div class="card-header">
+            <span class="card-icon">🔤</span>
+            <span class="card-name">GOOGLE FONTS</span>
+        </div>
+        <div class="card-role">
+            Orbitron for the cyberpunk display headers. Share Tech Mono for the
+            monospaced readouts. Special Elite and Dancing Script for the noir
+            vignette sections. Free, fast, and the aesthetic would collapse without them.
+        </div>
+        <div class="card-tags">
+            <span class="tag">ORBITRON</span>
+            <span class="tag">SHARE TECH MONO</span>
+            <span class="tag">FREE CDN</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── SECURITY ───────────────────────────────────────────────── -->
+<div class="section-label">// SECURITY</div>
+<div class="platform-grid">
+
+    <a href="https://snyk.io" target="_blank" class="platform-card" style="--card-color:#4c4aff">
+        <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-name">SNYK</span>
+        </div>
+        <div class="card-role">
+            Dependency vulnerability scanning on every repo. Keeps the Python
+            and Node dependency chains free of known CVEs. Integrated directly
+            into the GitHub workflow.
+        </div>
+        <div class="card-tags">
+            <span class="tag">DEPENDENCY SCAN</span>
+            <span class="tag">CVE ALERTS</span>
+            <span class="tag">GITHUB INTEGRATION</span>
+        </div>
+    </a>
+
+    <a href="https://bcrypt.online" target="_blank" class="platform-card" style="--card-color:#aaa">
+        <div class="card-header">
+            <span class="card-icon">🔑</span>
+            <span class="card-name">BCRYPT</span>
+        </div>
+        <div class="card-role">
+            All Angel Cloud passwords hashed with bcrypt before storage in SQLite.
+            Timing-safe token comparison via secrets.compare_digest protects the
+            Brain proxy token against timing attacks.
+        </div>
+        <div class="card-tags">
+            <span class="tag">PASSWORD HASHING</span>
+            <span class="tag">TIMING-SAFE</span>
+            <span class="tag">SQLITE AUTH</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ── HARDWARE ──────────────────────────────────────────────── -->
+<div class="section-label">// HARDWARE</div>
+<div class="platform-grid">
+
+    <a href="https://raspberrypi.com/products/raspberry-pi-pico/" target="_blank" class="platform-card" style="--card-color:#c51a4a">
+        <div class="card-header">
+            <span class="card-icon">🌡️</span>
+            <span class="card-name">RASPBERRY PI PICO 2</span>
+        </div>
+        <div class="card-role">
+            Closet temperature sensor wired to the Pi via UART. The pico-listener
+            systemd service reads temps in real time and feeds them into the
+            dashboard's system health panel.
+        </div>
+        <div class="card-tags">
+            <span class="tag">TEMP SENSOR</span>
+            <span class="tag">UART</span>
+            <span class="tag">PICO-LISTENER</span>
+        </div>
+    </a>
+
+    <a href="https://seagate.com" target="_blank" class="platform-card" style="--card-color:#00b050">
+        <div class="card-header">
+            <span class="card-icon">💾</span>
+            <span class="card-name">SEAGATE / NVMe RAID</span>
+        </div>
+        <div class="card-role">
+            RAID 1 across 2x 2TB NVMe drives holds all models, Docker data, Weaviate
+            state, and the full shanebrain-core repo. An 8TB Seagate USB handles
+            long-term archive and media storage.
+        </div>
+        <div class="card-tags">
+            <span class="tag">RAID 1</span>
+            <span class="tag">2x 2TB NVMe</span>
+            <span class="tag">8TB ARCHIVE</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-cta">// FORK IT. WIRE YOUR OWN PANELS IN.</div>
+    <p class="footer-sub">
+        This is a template. Every panel is a live URL. Point any slot at a GitHub Pages repo,
+        a local tool, or any HTTPS endpoint and it renders as a live iframe.
+        Clone this repo, swap the content, and you have your own command center.
+    </p>
+    <div class="footer-links">
+        <a href="https://github.com/thebardchat/mega-dashboard-template" target="_blank">FORK ON GITHUB</a>
+        <a href="https://theangel.com" target="_blank">ANGEL CLOUD</a>
+        <a href="https://thebardchat.github.io" target="_blank">ECOSYSTEM HUB</a>
+        <a href="https://claude.ai/referral/4fAMYN9Ing" target="_blank">TRY CLAUDE</a>
+    </div>
+
+    <div class="footer-referral">
+        Built with <a href="https://claude.ai/referral/4fAMYN9Ing" target="_blank">Claude Code by Anthropic</a>
+        — AI pair programming that actually ships.<br>
+        Every line of this ecosystem written by Shane Brazelton +
+        <a href="https://claude.ai/referral/4fAMYN9Ing" target="_blank">Claude</a>.
+        Not "one guy." A team of two.
+    </div>
+
+    <div class="footer-copy">
+        © 2026 Shane Brazelton · ShaneBrain Ecosystem · Hazel Green, AL
+    </div>
+</footer>
+
+<script>
+// Matrix rain background — same as mega-dashboard
+(function() {
+    const canvas = document.getElementById('matrix-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, cols, drops;
+
+    function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        cols  = Math.floor(W / 16);
+        drops = Array(cols).fill(1);
+    }
+
+    function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.05)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#00fff930';
+        ctx.font = '14px Share Tech Mono, monospace';
+        drops.forEach((y, i) => {
+            const ch = String.fromCharCode(0x30A0 + Math.random() * 96);
+            ctx.fillText(ch, i * 16, y * 16);
+            if (y * 16 > H && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    setInterval(draw, 60);
+})();
+</script>
+
+</body>
+</html>

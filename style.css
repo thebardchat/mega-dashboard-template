@@ -1,0 +1,357 @@
+/* =============================================================================
+   SHANEBRAIN ECOSYSTEM HUB — Cyberpunk Credits Dashboard
+   Template — fork it, wire your own panels in
+   ============================================================================= */
+
+:root {
+    --neon-cyan:    #00fff9;
+    --neon-magenta: #ff00ff;
+    --neon-pink:    #ff2a6d;
+    --neon-yellow:  #ffd700;
+    --neon-green:   #39ff14;
+    --neon-purple:  #bc13fe;
+    --neon-orange:  #ff6a00;
+
+    --bg-dark:   #0a0a0f;
+    --bg-panel:  rgba(12, 12, 22, 0.92);
+    --bg-input:  #1a1a25;
+    --text-primary:   #e0e0e0;
+    --text-secondary: #888;
+    --text-accent:    var(--neon-cyan);
+    --border-color:   rgba(42, 42, 58, 0.8);
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-mono:    'Share Tech Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-mono);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+canvas#matrix-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.08) 0px,
+        rgba(0,0,0,0.08) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* ── TOP BAR ─────────────────────────────────────────────────── */
+
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: linear-gradient(180deg, rgba(8,8,18,0.97), rgba(8,8,18,0.85));
+    border-bottom: 1px solid var(--neon-cyan);
+    box-shadow: 0 2px 20px rgba(0,255,249,0.15);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.top-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 16px rgba(0,255,249,0.6);
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.top-tagline {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    flex: 1;
+}
+
+.top-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.top-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.top-links a:hover { color: var(--neon-cyan); }
+
+/* ── CLAUDE BRAND MARK ───────────────────────────────────────── */
+
+.claude-brand {
+    position: fixed;
+    top: 10px;
+    right: 16px;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    text-decoration: none;
+}
+
+.claude-brand:hover { opacity: 1; }
+
+.claude-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.claude-icon line {
+    stroke: var(--neon-cyan);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.claude-label {
+    font-family: var(--font-display);
+    font-size: 9px;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+
+.hero {
+    text-align: center;
+    padding: 52px 24px 36px;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 30px rgba(0,255,249,0.4);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.hero-sub {
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 2px;
+    max-width: 620px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+}
+
+.built-by {
+    display: inline-block;
+    border: 1px solid var(--neon-magenta);
+    color: var(--neon-magenta);
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 2px;
+    text-shadow: 0 0 8px rgba(255,0,255,0.4);
+}
+
+/* ── SECTION LABELS ──────────────────────────────────────────── */
+
+.section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--neon-magenta);
+    text-shadow: 0 0 8px rgba(255,0,255,0.3);
+    margin: 40px 24px 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+/* ── PLATFORM GRID ───────────────────────────────────────────── */
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 0 24px 24px;
+}
+
+.platform-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.platform-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-color, var(--neon-cyan)) 0%, transparent 60%);
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+.platform-card:hover {
+    border-color: var(--card-color, var(--neon-cyan));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--card-color, var(--neon-cyan)) 30%, transparent);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-icon {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.card-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--card-color, var(--neon-cyan));
+    text-shadow: 0 0 10px color-mix(in srgb, var(--card-color, var(--neon-cyan)) 50%, transparent);
+    letter-spacing: 2px;
+}
+
+.card-role {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    letter-spacing: 0.5px;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    border: 1px solid;
+    border-color: color-mix(in srgb, var(--card-color, var(--neon-cyan)) 40%, transparent);
+    color: color-mix(in srgb, var(--card-color, var(--neon-cyan)) 80%, var(--text-secondary));
+    background: color-mix(in srgb, var(--card-color, var(--neon-cyan)) 8%, transparent);
+}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+
+footer {
+    margin-top: 60px;
+    border-top: 1px solid #1a1a2e;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.footer-cta {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--neon-cyan);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.footer-sub {
+    color: var(--text-secondary);
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.footer-links a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border: 1px solid var(--neon-cyan);
+    padding: 6px 14px;
+    border-radius: 2px;
+    transition: background 0.2s;
+}
+
+.footer-links a:hover { background: rgba(0,255,249,0.08); }
+
+.footer-referral {
+    margin-top: 18px;
+    padding: 14px 20px;
+    background: rgba(0,255,249,0.04);
+    border: 1px solid rgba(0,255,249,0.15);
+    border-radius: 4px;
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+.footer-referral a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+}
+
+.footer-copy {
+    margin-top: 20px;
+    color: #333;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .platform-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 1.4rem; }
+}
